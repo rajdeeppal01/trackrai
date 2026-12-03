@@ -3,42 +3,199 @@
     "slug": "google",
     "name": "Google",
     "industry": "Technology",
-    "description": "Prepare for the Google interview process. Track your Google job applications, understand their hiring timeline, and ace your technical interviews.",
-    "logoUrl": "https://www.google.com/s2/favicons?domain=google.com&sz=128"
-  },
-  {
-    "slug": "amazon",
-    "name": "Amazon",
-    "industry": "Technology",
-    "description": "Ace the Amazon leadership principles. Track your Amazon application from the online assessment (OA) to the final loop.",
-    "logoUrl": "https://www.google.com/s2/favicons?domain=amazon.com&sz=128"
-  },
-  {
-    "slug": "meta",
-    "name": "Meta",
-    "industry": "Technology",
-    "description": "Track your Meta (Facebook) engineering or product applications. Get insights on the Meta interview timeline and preparation strategies.",
-    "logoUrl": "https://www.google.com/s2/favicons?domain=meta.com&sz=128"
-  },
-  {
-    "slug": "microsoft",
-    "name": "Microsoft",
-    "industry": "Technology",
-    "description": "Organize your Microsoft job applications. Keep track of recruiter phone screens, technical interviews, and final round status.",
-    "logoUrl": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128"
+    "timeline": "6–10 weeks",
+    "rounds": "4–6 rounds",
+    "description": "Prepare for the Google interview process. Track your Google job applications, understand their hiring committee timeline, and ace your technical interviews.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=google.com&sz=128",
+    "stages": [
+      { "name": "Recruiter Phone Screen", "duration": "30 mins", "details": "Covers background, target level (L3–L6), location preferences, and basic role fit." },
+      { "name": "Technical Phone Screen", "duration": "45 mins", "details": "Live coding in a Google Doc-style editor focusing on data structures, algorithms, and clean complexity analysis." },
+      { "name": "Onsite / Virtual Loop", "duration": "4–5 rounds (45 mins each)", "details": "3–4 coding/system design rounds plus 1 Googleyness & Leadership behavioral interview." },
+      { "name": "Hiring Committee & Team Match", "duration": "2–4 weeks", "details": "Independent packet review followed by hiring manager team-matching calls before the formal offer." }
+    ],
+    "tips": [
+      "Narrate your thought process and edge cases before writing code—Google interviewers grade communication and problem decomposition heavily.",
+      "Track team-matching calls separately in your pipeline; candidates often speak with 2–4 hiring managers before selecting a team.",
+      "Prepare structured STAR stories demonstrating ambiguity handling and cross-team collaboration for the Googleyness round."
+    ],
+    "faqs": [
+      { "q": "How long does the Google interview process take?", "a": "Most candidates complete Google's interview process in 6 to 10 weeks, including Hiring Committee review and team matching." },
+      { "q": "What happens during Google team matching?", "a": "After passing the onsite loop, recruiters introduce you to hiring managers with open headcount to confirm mutual fit before extending an offer." },
+      { "q": "How many rounds are in the Google interview loop?", "a": "Typically 1 recruiter screen, 1 technical phone screen, and 4 to 5 onsite rounds covering coding, system design (for L5+), and Googleyness." }
+    ]
   },
   {
     "slug": "apple",
     "name": "Apple",
     "industry": "Technology",
-    "description": "Track your Apple job hunt. From submitting your resume to the final onsite interview, stay organized and focused.",
-    "logoUrl": "https://www.google.com/s2/favicons?domain=apple.com&sz=128"
+    "timeline": "4–8 weeks",
+    "rounds": "5–7 rounds",
+    "description": "Navigate Apple's team-specific interview process. Track your Apple application timeline, technical screens, and final loop stages without missing recruiter updates.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=apple.com&sz=128",
+    "stages": [
+      { "name": "Recruiter & Hiring Manager Screen", "duration": "30–45 mins", "details": "Apple hires directly into specific teams (e.g., iOS, Silicon, ML, Cloud). Expect early deep dives into domain experience." },
+      { "name": "Technical Screen(s)", "duration": "1–2 rounds (45–60 mins)", "details": "Live coding via CoderPad plus domain-specific fundamentals (systems, UI, hardware, or distributed backend)." },
+      { "name": "Full Team Onsite Loop", "duration": "5–6 rounds (45–60 mins each)", "details": "Back-to-back interviews with engineers, cross-functional partners, and the hiring manager—often including a lunch/culture chat." },
+      { "name": "Executive Review & Offer", "duration": "1–2 weeks", "details": "Team debrief and VP/Director sign-off before compensation negotiation." }
+    ],
+    "tips": [
+      "Because Apple hires per team, you can interview with multiple Apple teams concurrently—log each requisition ID and recruiter separately.",
+      "Expect deep follow-ups on past projects on your resume; Apple interviewers value craftsmanship and ownership over generic trivia.",
+      "Follow up politely 5–7 business days after your onsite loop, as Apple debriefs can stretch across busy product cycles."
+    ],
+    "faqs": [
+      { "q": "How long is the Apple interview timeline?", "a": "The Apple interview process usually takes 4 to 8 weeks from initial recruiter contact to final offer, depending on team urgency." },
+      { "q": "Can I apply to multiple roles at Apple at the same time?", "a": "Yes. Apple hires directly for individual teams, so applying to multiple relevant requisitions is common and each has its own recruiter and timeline." },
+      { "q": "How long after an Apple onsite interview do you hear back?", "a": "Candidates typically hear back within 1 to 2 weeks after the final onsite loop while the team completes debriefs and approval sign-off." }
+    ]
   },
   {
     "slug": "netflix",
     "name": "Netflix",
+    "industry": "Technology & Entertainment",
+    "timeline": "3–6 weeks",
+    "rounds": "4–6 rounds",
+    "description": "Prepare for Netflix's unique culture and senior-heavy technical interviews. Understand the Netflix interview timeline and track every stage in one place.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=netflix.com&sz=128",
+    "stages": [
+      { "name": "Recruiter Call", "duration": "30 mins", "details": "Discusses your background, compensation expectations (Netflix offers top-of-market all-cash/flexible splits), and alignment with the Netflix Culture Memo." },
+      { "name": "Hiring Manager & Technical Screen", "duration": "45–60 mins", "details": "Practical architecture, debugging, or domain-focused coding rather than purely abstract puzzle questions." },
+      { "name": "Part 1 Onsite (Technical Deep Dive)", "duration": "3–4 rounds", "details": "System design, practical coding/architecture, and cross-functional engineering discussions." },
+      { "name": "Part 2 Onsite (Culture & Leadership)", "duration": "2–3 rounds", "details": "In-depth conversations with engineering directors and HR/talent partners centered on Freedom & Responsibility, candor, and judgment." }
+    ],
+    "tips": [
+      "Read the Netflix Culture Memo thoroughly—Part 2 of the loop evaluates cultural alignment just as strictly as technical skill.",
+      "Prepare concrete examples of giving and receiving direct, candid feedback and making high-stakes decisions with minimal oversight.",
+      "Keep notes on every interviewer's role; Netflix often splits onsite loops into two separate days, so tracking feedback between Part 1 and Part 2 is essential."
+    ],
+    "faqs": [
+      { "q": "What is the typical Netflix interview timeline?", "a": "Netflix moves faster than most big tech companies, typically completing the full process in 3 to 6 weeks across two onsite stages." },
+      { "q": "Why does Netflix have a two-part onsite interview?", "a": "Part 1 validates technical depth and architecture skills, while Part 2 focuses on senior leadership, judgment, and alignment with Netflix's culture." },
+      { "q": "Does Netflix ask LeetCode-style coding questions?", "a": "Netflix tends to favor practical coding, debugging, and real-world system design over pure algorithmic puzzles, especially for senior roles." }
+    ]
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "industry": "Technology & E-Commerce",
+    "timeline": "4–7 weeks",
+    "rounds": "4–6 rounds",
+    "description": "Ace the Amazon Leadership Principles and Bar Raiser loop. Track your Amazon application from the online assessment (OA) to the final offer.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=amazon.com&sz=128",
+    "stages": [
+      { "name": "Online Assessment (OA)", "duration": "90–120 mins", "details": "2 timed coding problems plus a work-style/Leadership Principles behavioral simulation." },
+      { "name": "Technical Phone Screen", "duration": "60 mins", "details": "1–2 coding problems paired with 15–20 minutes of Leadership Principles behavioral questions." },
+      { "name": "Onsite Loop (with Bar Raiser)", "duration": "4–5 rounds (60 mins each)", "details": "Every round mixes coding/system design with 2–3 deep-dive behavioral questions tied to specific Leadership Principles." },
+      { "name": "Debrief & Offer (2&5 Promise)", "duration": "5 business days", "details": "Amazon aims to deliver feedback within 2 business days after a phone screen and 5 business days after the onsite loop." }
+    ],
+    "tips": [
+      "Prepare 10–12 quantified STAR stories mapped to Amazon's 16 Leadership Principles (especially Customer Obsession, Ownership, Dive Deep, and Bias for Action).",
+      "Never reuse the same story twice across the loop—track which story you plan to use for each principle.",
+      "Pay close attention to Amazon's '2 and 5 Promise': if you haven't heard back 5 business days after your loop, send a concise follow-up email."
+    ],
+    "faqs": [
+      { "q": "How long does the Amazon interview process take?", "a": "The full Amazon interview timeline typically takes 4 to 7 weeks from Online Assessment to final offer." },
+      { "q": "What is an Amazon Bar Raiser?", "a": "A Bar Raiser is a specially trained interviewer from outside the hiring team who ensures every new hire raises the overall talent bar and holds veto power." },
+      { "q": "How soon do you hear back after an Amazon onsite loop?", "a": "Under Amazon's 2&5 Promise, recruiters aim to share a final decision within 5 business days of your onsite loop." }
+    ]
+  },
+  {
+    "slug": "meta",
+    "name": "Meta",
     "industry": "Technology",
-    "description": "Prepare for Netflix's unique culture and technical interviews. Use TrackrAI to monitor your application progress.",
-    "logoUrl": "https://www.google.com/s2/favicons?domain=netflix.com&sz=128"
+    "timeline": "5–8 weeks",
+    "rounds": "4–6 rounds",
+    "description": "Track your Meta engineering or product applications. Get insights on the Meta interview timeline, coding speed expectations, and team matching.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=meta.com&sz=128",
+    "stages": [
+      { "name": "Recruiter Screen", "duration": "30 mins", "details": "Reviews experience, target track (Product vs. Infrastructure), and schedules your technical screen." },
+      { "name": "Technical Phone Screen", "duration": "45 mins", "details": "Fast-paced coding session requiring 2 medium-level algorithm problems with bug-free, optimal solutions." },
+      { "name": "Full Loop", "duration": "4–5 rounds (45 mins each)", "details": "2 coding rounds, 1–2 Product/System Design rounds (for E4+), and 1 behavioral round." },
+      { "name": "Hiring Committee & Team Match", "duration": "2–3 weeks", "details": "Level calibration followed by team-matching calls with engineering managers." }
+    ],
+    "tips": [
+      "Speed and accuracy matter most in Meta coding rounds—practice solving two medium problems cleanly inside 35 minutes.",
+      "Clarify whether your design round is Product Architecture or Systems Infrastructure well in advance.",
+      "Track each recruiter handoff carefully, as Meta often transitions you from a sourcing recruiter to a closing/team-match recruiter."
+    ],
+    "faqs": [
+      { "q": "How many coding questions does Meta ask per round?", "a": "Meta typically expects candidates to solve 2 medium-difficulty coding problems in each 45-minute technical round." },
+      { "q": "How long does Meta's interview process take?", "a": "Expect 5 to 8 weeks total, including the technical screen, full loop, and post-loop team matching." },
+      { "q": "Does Meta allow you to run code during interviews?", "a": "Meta interviews typically use CoderPad without execution enabled, so you should practice dry-running your code line by line with test cases." }
+    ]
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "industry": "Technology",
+    "timeline": "4–8 weeks",
+    "rounds": "4–5 rounds",
+    "description": "Organize your Microsoft job applications. Keep track of recruiter phone screens, technical interviews, and the As-Appropriate (AA) final round.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
+    "stages": [
+      { "name": "Recruiter / Online Screen", "duration": "30–60 mins", "details": "Initial recruiter chat or Codility online assessment depending on level and org." },
+      { "name": "Technical Phone Screen", "duration": "45–60 mins", "details": "1 coding problem with follow-up optimizations plus discussion of past engineering projects." },
+      { "name": "Virtual Onsite Loop", "duration": "4–5 rounds (45–60 mins each)", "details": "Covers algorithms, object-oriented/system design, debugging, and collaboration." },
+      { "name": "As-Appropriate (AA) Round & Offer", "duration": "1–2 weeks", "details": "If you perform well in the first rounds, the final interview is with a senior hiring leader (AA) who makes the final call." }
+    ],
+    "tips": [
+      "Microsoft hires by organization (Azure, M365, AI, Gaming), so tailor your prep to the specific product group.",
+      "Prepare for clean, maintainable code and object-oriented/system design discussions alongside DSA.",
+      "Monitor the Microsoft Action Center portal alongside your inbox—recruiter emails often arrive before portal status updates."
+    ],
+    "faqs": [
+      { "q": "What is the Microsoft As-Appropriate (AA) interview?", "a": "The AA round is the final interview with a senior manager or director; reaching it is generally a strong positive signal from the earlier rounds." },
+      { "q": "How long does Microsoft take to respond after a final round?", "a": "Most candidates hear back within 1 to 2 weeks after the final loop, though large hiring events can take slightly longer." },
+      { "q": "How long is the full Microsoft interview timeline?", "a": "Typically 4 to 8 weeks from application or recruiter outreach to written offer." }
+    ]
+  },
+  {
+    "slug": "stripe",
+    "name": "Stripe",
+    "industry": "Fintech",
+    "timeline": "3–6 weeks",
+    "rounds": "4–5 rounds",
+    "description": "Prepare for Stripe's practical coding, debugging, and integration interviews. Track your Stripe application timeline and rounds in TrackrAI.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=stripe.com&sz=128",
+    "stages": [
+      { "name": "Recruiter Screen", "duration": "30 mins", "details": "Reviews background, role level, and walks through Stripe's practical interview format." },
+      { "name": "Technical Screen", "duration": "60 mins", "details": "Real-world string parsing, API/data manipulation, or incremental feature building in your own IDE or CoderPad." },
+      { "name": "Onsite Loop", "duration": "4–5 rounds", "details": "Includes Bug Squash (debugging a real open-source repo), Integration round, System Design, and Hiring Manager chat." },
+      { "name": "Debrief & Offer", "duration": "1 week", "details": "Fast internal review and compensation call." }
+    ],
+    "tips": [
+      "Stripe interviews let you run code, write tests, and use documentation—focus on clean, working, well-tested code over trick algorithms.",
+      "Practice navigating unfamiliar codebases quickly for the Bug Squash and Integration rounds.",
+      "Stripe responds quickly between stages; log every interviewer's name and follow-up date right after each round."
+    ],
+    "faqs": [
+      { "q": "What makes the Stripe interview process unique?", "a": "Stripe avoids abstract LeetCode puzzles in favor of practical tasks like debugging an existing codebase (Bug Squash) and integrating with a real API." },
+      { "q": "How long does the Stripe interview process take?", "a": "Most candidates complete Stripe's process in 3 to 6 weeks." },
+      { "q": "Can I use my own IDE during Stripe interviews?", "a": "Yes, for several technical rounds Stripe allows you to work in your preferred local environment or CoderPad with full code execution." }
+    ]
+  },
+  {
+    "slug": "uber",
+    "name": "Uber",
+    "industry": "Technology & Mobility",
+    "timeline": "4–6 weeks",
+    "rounds": "4–5 rounds",
+    "description": "Track your Uber job applications and prepare for Uber's CodeSignal screen, architecture rounds, and hiring manager loop.",
+    "logoUrl": "https://www.google.com/s2/favicons?domain=uber.com&sz=128",
+    "stages": [
+      { "name": "Recruiter & CodeSignal Screen", "duration": "30–70 mins", "details": "Initial recruiter alignment followed by a live CodeSignal technical screen or automated assessment." },
+      { "name": "Technical Deep-Dive Loop", "duration": "4–5 rounds (60 mins each)", "details": "Covers algorithms/data structures, real-time distributed system design, architecture depth, and behavioral/collaboration." },
+      { "name": "Hiring Committee & Offer", "duration": "1–2 weeks", "details": "Packet review, leveling confirmation, and offer negotiation." }
+    ],
+    "tips": [
+      "For system design, brush up on geospatial indexing, real-time matching, event streaming, and high-throughput microservices.",
+      "Write runnable, tested code in CodeSignal—Uber interviewers check edge-case handling and execution.",
+      "Keep your application status updated after every round so you can coordinate competing timelines cleanly."
+    ],
+    "faqs": [
+      { "q": "How long is the Uber interview timeline?", "a": "The Uber interview process typically runs 4 to 6 weeks from initial screen to offer." },
+      { "q": "What topics are emphasized in Uber system design interviews?", "a": "Expect real-time systems, location/geospatial services, distributed queues, fault tolerance, and high-scale marketplace architecture." },
+      { "q": "Does Uber have a Hiring Committee?", "a": "Yes, Uber uses a hiring committee review after the onsite loop to calibrate level and make the final hire decision." }
+    ]
   }
 ]

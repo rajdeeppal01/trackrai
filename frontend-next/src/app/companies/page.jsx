@@ -2,8 +2,11 @@ import Link from 'next/link';
 import companies from '../../data/companies.json';
 
 export const metadata = {
-  title: 'Tech Company Interview Processes & Hiring Timelines | TrackrAI',
-  description: 'Explore our database of tech companies. Learn about their interview processes, timelines, and how to track your job applications effectively.',
+  title: 'Tech Company Interview Processes & Hiring Timelines (2026) | TrackrAI',
+  description: 'Explore our database of tech companies. Learn about their interview rounds, hiring timelines, and how to track your job applications effectively.',
+  alternates: {
+    canonical: '/companies',
+  },
 };
 
 export default function CompaniesDirectory() {
