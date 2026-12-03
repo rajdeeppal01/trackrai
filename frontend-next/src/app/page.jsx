@@ -489,7 +489,45 @@ export default function Landing() {
 
  {/* Footer */}
  <footer className="border-t border-slate-50/5 bg-[#020205] relative z-10">
- <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-50/40">
+ <div className="max-w-7xl mx-auto px-6 py-12 space-y-10 text-sm text-slate-50/40">
+ <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-8 border-b border-slate-50/5">
+ <div className="space-y-3">
+ <div className="text-xs font-bold uppercase tracking-wider text-slate-50/70">Tools</div>
+ <ul className="space-y-2">
+ <li><Link href="/free-resume-grader" className="hover:text-slate-50 transition-colors">Free AI Resume Grader</Link></li>
+ <li><Link href="/signin" className="hover:text-slate-50 transition-colors">AI Job Tracker</Link></li>
+ <li><Link href="/premium" className="hover:text-slate-50 transition-colors">Pricing</Link></li>
+ </ul>
+ </div>
+ <div className="space-y-3">
+ <div className="text-xs font-bold uppercase tracking-wider text-slate-50/70">Interview Guides</div>
+ <ul className="space-y-2">
+ <li><Link href="/companies" className="hover:text-slate-50 transition-colors">All Companies</Link></li>
+ <li><Link href="/companies/google-interview-process" className="hover:text-slate-50 transition-colors">Google Interview Process</Link></li>
+ <li><Link href="/companies/apple-interview-process" className="hover:text-slate-50 transition-colors">Apple Interview Process</Link></li>
+ <li><Link href="/companies/netflix-interview-process" className="hover:text-slate-50 transition-colors">Netflix Interview Process</Link></li>
+ <li><Link href="/companies/amazon-interview-process" className="hover:text-slate-50 transition-colors">Amazon Interview Process</Link></li>
+ </ul>
+ </div>
+ <div className="space-y-3">
+ <div className="text-xs font-bold uppercase tracking-wider text-slate-50/70">Resources</div>
+ <ul className="space-y-2">
+ <li><Link href="/resources/resume-guide" className="hover:text-slate-50 transition-colors">ATS Resume Guide</Link></li>
+ <li><Link href="/resources/cold-email-templates" className="hover:text-slate-50 transition-colors">Cold Email Templates</Link></li>
+ <li><Link href="/resources/cold-email-templates/software-engineer" className="hover:text-slate-50 transition-colors">SWE Cold Emails</Link></li>
+ </ul>
+ </div>
+ <div className="space-y-3">
+ <div className="text-xs font-bold uppercase tracking-wider text-slate-50/70">Compare</div>
+ <ul className="space-y-2">
+ <li><Link href="/compare/teal" className="hover:text-slate-50 transition-colors">TrackrAI vs Teal</Link></li>
+ <li><Link href="/compare/huntr" className="hover:text-slate-50 transition-colors">TrackrAI vs Huntr</Link></li>
+ <li><Link href="/compare/simplify" className="hover:text-slate-50 transition-colors">TrackrAI vs Simplify</Link></li>
+ </ul>
+ </div>
+ </div>
+
+ <div className="flex flex-col md:flex-row justify-between items-center gap-6">
  <div className="flex items-center gap-2">
  <Sparkles size={16} className="text-indigo-400" />
  <span className="font-bold text-slate-50/70">TrackrAI</span>
@@ -503,6 +541,7 @@ export default function Landing() {
  <Link href="/privacy" className="hover:text-slate-50 transition-colors">Privacy</Link>
  <Link href="/terms" className="hover:text-slate-50 transition-colors">Terms</Link>
  <a href="https://github.com/rajdeeppal01/trackrai" target="_blank" rel="noreferrer" className="hover:text-slate-50 transition-colors">GitHub</a>
+ </div>
  </div>
  </div>
  </footer>
