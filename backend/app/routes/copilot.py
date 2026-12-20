@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from app import models, schemas
+from app.config import is_admin_email
 from app.database import get_db
 from app.routes.auth import get_current_user
 
@@ -18,8 +19,8 @@ FREE_AI_GENERATIONS_LIMIT = 15
 
 def check_and_increment_ai_quota(current_user: models.User, db: Session):
     """Enforces AI limits for free users and increments their counter."""
-    # The developer account is hardcoded out of limits (is_premium is forced true for admin elsewhere, but we can be extra safe)
-    if current_user.email == "rajdeeppalwork@gmail.com":
+    # Configured admin accounts bypass free-tier limits
+    if is_admin_email(current_user.email):
         return
         
     if not current_user.is_premium:

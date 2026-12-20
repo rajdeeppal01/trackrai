@@ -26,7 +26,6 @@ router = APIRouter(
 )
 
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
-GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
 GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "https://trackrai.in/settings?gmail_connected=true")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")

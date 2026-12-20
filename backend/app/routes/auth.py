@@ -11,6 +11,7 @@ from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 
 from app import models, schemas
+from app.config import is_admin_email
 from app.database import get_db
 
 # Password hashing configuration
@@ -113,8 +114,8 @@ def signup(request: Request, user_in: schemas.UserCreate, db: Session = Depends(
 
     hashed_pw = get_password_hash(user_in.password)
     
-    # Auto-grant premium to admin accounts
-    is_admin_premium = user_in.email in ["rajdeeppalwork@gmail.com"]
+    # Auto-grant premium to configured admin accounts
+    is_admin_premium = is_admin_email(user_in.email)
     
     new_user = models.User(
         email=user_in.email,
@@ -124,7 +125,7 @@ def signup(request: Request, user_in: schemas.UserCreate, db: Session = Depends(
     
     if is_admin_premium:
         # Give lifetime premium (or far in the future)
-        new_user.premium_expires_at = datetime.utcnow() + timedelta(days=36500)
+        new_user.premium_expires_at = datetime.now(timezone.utc) + timedelta(days=36500)
         
     db.add(new_user)
     db.commit()
@@ -154,9 +155,9 @@ def login(request: Request, response: Response, user_in: schemas.UserLogin, db: 
         )
 
     # Force upgrade for existing admin accounts
-    if user.email in ["rajdeeppalwork@gmail.com"] and not user.is_premium:
+    if is_admin_email(user.email) and not user.is_premium:
         user.is_premium = True
-        user.premium_expires_at = datetime.utcnow() + timedelta(days=36500)
+        user.premium_expires_at = datetime.now(timezone.utc) + timedelta(days=36500)
         db.commit()
 
     access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)

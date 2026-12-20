@@ -4,6 +4,7 @@ from sqlalchemy import func
 from typing import List
 
 from app import models, schemas
+from app.config import is_admin_email
 from app.database import get_db
 from app.routes.auth import get_current_user
 
@@ -17,12 +18,11 @@ def get_admin_stats(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user),
 ):
-    # Security: Ensure only the product creator has access to admin stats
-    admin_emails = ["rajdeep.pal2004@gmail.com", "rajdeeppalwork@gmail.com"]
-    if current_user.email.lower() not in admin_emails:
+    # Security: Ensure only configured admin accounts have access to admin stats
+    if not is_admin_email(current_user.email):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail=f"Access denied: User email '{current_user.email}' is not authorized."
+            detail="Access denied: Admin privileges required."
         )
 
     # 1. Total registered users

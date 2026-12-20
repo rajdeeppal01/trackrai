@@ -120,12 +120,14 @@ except Exception as e:
 from contextlib import asynccontextmanager
 from app.scheduler import start_scheduler, shutdown_scheduler
 
-# Initialize Sentry for FastAPI
-sentry_sdk.init(
-    dsn=os.getenv("SENTRY_DSN", "https://733f16c3473ed1ca0ce6255fd0610a18@o4511891250937856.ingest.us.sentry.io/4511891261227008"),
-    traces_sample_rate=1.0,
-    profiles_sample_rate=1.0,
-)
+# Initialize Sentry for FastAPI only when SENTRY_DSN is explicitly configured
+_sentry_dsn = os.getenv("SENTRY_DSN")
+if _sentry_dsn:
+    sentry_sdk.init(
+        dsn=_sentry_dsn,
+        traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.2")),
+        profiles_sample_rate=float(os.getenv("SENTRY_PROFILES_SAMPLE_RATE", "0.2")),
+    )
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

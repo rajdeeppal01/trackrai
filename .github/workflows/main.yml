@@ -1,4 +1,4 @@
-name: TrackrAI CI/CD
+name: TrackrAI CI
 
 on:
   push:
@@ -7,28 +7,67 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-test:
+  backend-checks:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ./backend
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.10"
-        
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install pytest pytest-asyncio httpx
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
 
-    - name: Run Agent Evaluations
-      run: |
-        pytest test_agent_evals.py -v
-      env:
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio
+
+      - name: Syntax and import smoke check
+        env:
+          ENVIRONMENT: development
+          DATABASE_URL: sqlite:///./ci_test.db
+        run: |
+          python -m compileall -q app
+          python -c "from app.main import app; assert app.title == 'TrackrAI API'"
+
+      - name: Run Agent Evaluations (when GEMINI_API_KEY is configured)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            pytest test_agent_evals.py -v
+          else
+            echo "Skipping agent evals: GEMINI_API_KEY secret is not configured."
+          fi
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend-next
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend-next/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
