@@ -60,16 +60,11 @@ export default function ColdEmailer() {
   fetchData()
  }, [])
 
- // Sync draftSubject and draftBody when activeDraft changes
- useEffect(() => {
-  if (activeDraft) {
-   setDraftSubject(activeDraft.subject)
-   setDraftBody(activeDraft.body)
-  } else {
-   setDraftSubject('')
-   setDraftBody('')
-  }
- }, [activeDraft])
+ const selectActiveDraft = (nextDraft) => {
+  setActiveDraft(nextDraft)
+  setDraftSubject(nextDraft ? nextDraft.subject : '')
+  setDraftBody(nextDraft ? nextDraft.body : '')
+ }
 
  const handleEmailChange = (e) => {
  const val = e.target.value
@@ -126,7 +121,7 @@ export default function ColdEmailer() {
    })
 
    const savedDraft = saveRes.data
-   setActiveDraft(savedDraft)
+   selectActiveDraft(savedDraft)
    setHistory(prev => [savedDraft, ...prev.slice(0, 49)])
    toast.success('Cold email drafted successfully!')
   } catch (err) {
@@ -155,7 +150,7 @@ export default function ColdEmailer() {
   try {
    await api.delete(`/email-drafts/${id}`)
    setHistory(prev => prev.filter(item => item.id !== id))
-   if (activeDraft && activeDraft.id === id) setActiveDraft(null)
+   if (activeDraft && activeDraft.id === id) selectActiveDraft(null)
    toast.success('Draft removed')
   } catch (err) {
    toast.error('Failed to remove draft')
@@ -163,7 +158,7 @@ export default function ColdEmailer() {
  }
 
  const loadDraft = (draft) => {
-  setActiveDraft(draft)
+  selectActiveDraft(draft)
   setEmail(draft.recipient_email || '')
   setRecipientName(draft.recipient_name || '')
   setCompany(draft.company || '')

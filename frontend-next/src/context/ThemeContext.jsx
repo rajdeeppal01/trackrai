@@ -5,14 +5,9 @@ import React, { createContext, useContext, useEffect, useState } from 'react'
 const ThemeContext = createContext({ theme: 'dark', toggleTheme: () => {} })
 
 export function ThemeProvider({ children }) {
- const [theme, setTheme] = useState('dark')
-
- useEffect(() => {
- const savedTheme = localStorage.getItem('trackrai_theme')
- if (savedTheme) {
- setTheme(savedTheme)
- }
- }, [])
+ const [theme, setTheme] = useState(() =>
+ typeof window !== 'undefined' ? localStorage.getItem('trackrai_theme') || 'dark' : 'dark'
+ )
 
  useEffect(() => {
  const root = document.documentElement

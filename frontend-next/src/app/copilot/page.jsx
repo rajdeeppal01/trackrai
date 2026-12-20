@@ -70,8 +70,7 @@ export default function AICopilot() {
  const { applications, loading: appsLoading } = useApplications()
  
  // Insights state
- const [insights, setInsights] = useState([])
- const [insightsLoading, setInsightsLoading] = useState(true)
+ const [insightsState, setInsightsState] = useState({ key: null, data: [] })
 
  // Chatbot state
  const [chatInput, setChatInput] = useState('')
@@ -85,34 +84,43 @@ export default function AICopilot() {
  const chatBottomRef = useRef(null)
  const isFirstRender = useRef(true)
 
+ const appsKey = applications.map(a => `${a.id}:${a.status}`).join('|')
+
  // Load insights from backend `/copilot/insights`
  useEffect(() => {
- async function fetchInsights() {
- setInsightsLoading(true)
- try {
- const res = await api.get('/copilot/insights')
- setInsights(res.data)
- } catch (err) {
+ if (applications.length === 0) return
+
+ let cancelled = false
+ api.get('/copilot/insights')
+ .then(res => {
+ if (!cancelled) {
+ setInsightsState({ key: appsKey, data: res.data })
+ }
+ })
+ .catch(err => {
+ if (!cancelled) {
  console.error('Failed to load insights', err)
  toast.error('Failed to fetch AI insights')
- } finally {
- setInsightsLoading(false)
+ setInsightsState({ key: appsKey, data: [] })
  }
+ })
+
+ return () => {
+ cancelled = true
  }
- if (applications.length > 0) {
- fetchInsights()
- } else {
- setInsights([
+ }, [applications.length, appsKey])
+
+ const insightsLoading = applications.length > 0 && insightsState.key !== appsKey
+ const insights = applications.length > 0
+ ? insightsState.data
+ : [
  {
  type: 'tip',
  icon: '💡',
  title: 'Get Started',
  body: 'Add your first job application to unlock smart insights about your job search.',
- }
- ])
- setInsightsLoading(false)
- }
- }, [applications])
+ },
+ ]
 
  // Scroll to bottom of chat
  useEffect(() => {

@@ -5,43 +5,40 @@ import toast from 'react-hot-toast'
 import api from '../../api/applications'
 
 export default function FollowUpModal({ isOpen, onClose, application }) {
-  const [loading, setLoading] = useState(false)
-  const [draft, setDraft] = useState(null)
-  
+  const [draftState, setDraftState] = useState(null)
+
   const [draftSubject, setDraftSubject] = useState('')
   const [draftBody, setDraftBody] = useState('')
   const [copiedSubject, setCopiedSubject] = useState(false)
   const [copiedBody, setCopiedBody] = useState(false)
 
-  useEffect(() => {
-    if (isOpen && application && !draft && !loading) {
-      generateFollowUp()
-    }
-    if (!isOpen) {
-      // Reset state on close
-      setDraft(null)
-      setDraftSubject('')
-      setDraftBody('')
-    }
-  }, [isOpen, application])
+  const applicationId = application?.id ?? null
+  const draft = isOpen && applicationId && draftState?.applicationId === applicationId ? draftState : null
+  const loading = Boolean(isOpen && applicationId && !draft)
 
-  const generateFollowUp = async () => {
-    setLoading(true)
-    try {
-      const res = await api.post('/copilot/draft-follow-up', {
-        application_id: application.id
+  useEffect(() => {
+    if (!isOpen || !applicationId) return
+
+    let cancelled = false
+    api
+      .post('/copilot/draft-follow-up', { application_id: applicationId })
+      .then((res) => {
+        if (cancelled) return
+        setDraftState({ applicationId, ...res.data })
+        setDraftSubject(res.data.subject)
+        setDraftBody(res.data.body)
       })
-      setDraft(res.data)
-      setDraftSubject(res.data.subject)
-      setDraftBody(res.data.body)
-    } catch (err) {
-      console.error(err)
-      toast.error('Failed to generate follow-up email')
-      onClose()
-    } finally {
-      setLoading(false)
+      .catch((err) => {
+        if (cancelled) return
+        console.error(err)
+        toast.error('Failed to generate follow-up email')
+        onClose()
+      })
+
+    return () => {
+      cancelled = true
     }
-  }
+  }, [isOpen, applicationId, onClose])
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text)

@@ -42,12 +42,6 @@ export function useApplications() {
   const queryClient = useQueryClient();
   const [activity, setActivity] = useState(loadActivity);
 
-  // Auto-sync activity on auth state changes
-  useEffect(() => {
-    if (!isAuthenticated) setActivity([]);
-    else setActivity(loadActivity());
-  }, [isAuthenticated]);
-
   const {
     data: applications = [],
     isLoading: loading,
@@ -160,7 +154,7 @@ export function useApplications() {
     loading,
     error: queryError ? queryError.message : null,
     submitting,
-    activity,
+    activity: isAuthenticated ? activity : [],
     fetchApplications,
     addApplication: (data) => addMutation.mutateAsync(data),
     editApplication: (id, data) => editMutation.mutateAsync({ id, data }),
