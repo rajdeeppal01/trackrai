@@ -26,5 +26,5 @@ This document outlines the findings from the Phase 3 `delivery-gate` / `producti
 The `TrackrAI` application is **Production-Ready**. 
 
 To formally deploy, simply ensure that:
-1. The Neon PostgreSQL `DATABASE_URL` in the production environment is updated with the correct password.
+1. The PostgreSQL `DATABASE_URL` in the production environment is updated with the correct password.
 2. The `SENTRY_DSN` and payment gateway keys (Stripe/Razorpay) are properly injected.

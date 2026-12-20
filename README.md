@@ -4,7 +4,7 @@
 
 **Live at:** [https://trackrai.in/](https://trackrai.in/)
 
-![TrackrAI Dashboard](https://img.shields.io/badge/Status-Active-brightgreen) ![Next.js](https://img.shields.io/badge/Next.js-14+-black) ![React](https://img.shields.io/badge/React-19-61dafb) ![FastAPI](https://img.shields.io/badge/FastAPI-0.139-009688) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791) ![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-38bdf8) ![Gemini AI](https://img.shields.io/badge/AI-Gemini_1.5-FF6D00)
+![TrackrAI Dashboard](https://img.shields.io/badge/Status-Active-brightgreen) ![Next.js](https://img.shields.io/badge/Next.js-14+-black) ![React](https://img.shields.io/badge/React-19-61dafb) ![FastAPI](https://img.shields.io/badge/FastAPI-0.139-009688) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-336791) ![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-38bdf8) ![Gemini AI](https://img.shields.io/badge/AI-Gemini_1.5-FF6D00)
 
 ---
 
